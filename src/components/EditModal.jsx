@@ -89,7 +89,7 @@ export default function EditModal({item, citizens, nurses, onClose, onSave}){
           </div>
           <div className="form-group">
             <label>Age</label>
-            <input placeholder="Enter age" type="number" min="0" value={form.age} onChange={e=>setForm({...form, age: e.target.value})} style={{width:'100%', padding:'12px', border:'2px solid var(--border-color)', borderRadius:'8px', fontSize:'1rem'}} />
+            <input placeholder="Enter age" type="number" min="0" value={form.age} onChange={e=>{const val = e.target.value; setForm({...form, age: val === '' ? '' : parseInt(val, 10)})}} style={{width:'100%', padding:'12px', border:'2px solid var(--border-color)', borderRadius:'8px', fontSize:'1rem'}} />
           </div>
           <div className="form-group">
             <label>Symptoms</label>
